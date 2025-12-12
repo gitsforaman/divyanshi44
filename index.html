@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodFast — Midnight Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background Elements -->
+  <div class="bg-blur-circle"></div>
+  <div class="bg-blur-circle"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">FF</div>
+        <div class="brand-text">
+          <h1>FoodFast</h1>
+          <p>Midnight cravings? We deliver 24/7</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="search" class="search" placeholder="Search pizza, burger, biryani...">
+        </div>
+        <select id="filter" class="filter">
+          <option value="all">All Items</option>
+          <option value="veg">Vegetarian</option>
+          <option value="nonveg">Non-Veg</option>
+          <option value="beverage">Drinks</option>
+        </select>
+        <button id="openCart" class="cart-btn">
+          <i class="fas fa-shopping-cart"></i>
+          Cart (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="menu">
+        <div class="menu-header">
+          <div>
+            <strong>Crave-Worthy Dishes</strong>
+            <div class="menu-subtitle">Hot • Fresh • Delivered in 28 mins</div>
+          </div>
+          <div class="delivery-badge">
+            <i class="fas fa-bolt"></i>
+            Free Delivery Tonight
+          </div>
+        </div>
+
+        <div class="category-list" id="categories"></div>
+
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <aside class="cart">
+        <h3><i class="fas fa-shopping-bag"></i> Your Cart</h3>
+        <div class="cart-items" id="cartItems">
+          <div class="empty-cart">
+            <i class="fas fa-shopping-basket"></i>
+            Your cart feels lonely<br>
+            <small>Add some delicious food!</small>
+          </div>
+        </div>
+        <div>
+          <div class="total-row">
+            <span>Total</span>
+            <span id="totalPrice">₹0</span>
+          </div>
+          <button id="checkoutBtn" class="checkout-btn">
+            <i class="fas fa-lock"></i> Checkout Now
+          </button>
+          <button id="clearCart" class="clear-btn">Clear Cart</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="modalRoot" class="modal">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>Complete Order</h2>
+        <button id="closeModal" class="close-modal-btn">×</button>
+      </div>
+      <form id="checkoutForm">
+        <label>
+          <div>Full Name</div>
+          <input type="text" name="name" required placeholder="Your full name">
+        </label>
+        <label>
+          <div>Phone Number</div>
+          <input type="tel" name="phone" required placeholder="+91 98765 43210">
+        </label>
+        <label>
+          <div>Delivery Address</div>
+          <textarea name="address" rows="4" required placeholder="Flat no, building, street, landmark..."></textarea>
+        </label>
+        <button type="submit" class="checkout-btn">
+          <i class="fas fa-paper-plane"></i> Place Order • Pay on Delivery
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fas fa-check-circle toast-icon"></i>
+    <span id="toastMessage">Item added to cart!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
